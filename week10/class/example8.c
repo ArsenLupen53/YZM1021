@@ -9,7 +9,7 @@ int main()
     int a[] = {1,2,3};
     fun(a,3);
 
-    printf("\n\nIn main fucntion ");
+    printf("\n\nIn main function ");
     for (i=0;i<3;i++)
         printf("%d ",a[i]);
 
