@@ -27,7 +27,7 @@ int main(void)
     int row,col;
     while(1)
     {
-        system("clear"); //macde çalışmaz
+        system("clear"); // windows versiyonu system("cls")
         draw(board);
         printf("Pixel (row,col): ");
         scanf("%d %d",&row,&col);
