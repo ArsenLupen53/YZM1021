@@ -47,7 +47,7 @@ void sort_prices(int p[],int n)
     for(i = 0; i < n-1;i++) //last one will be already sorted
     {
         smallest = i;
-        for (j = i + 1;j < n; j++)
+        for (j = i + 1;j < n; j++) // ancak burda en sona kadar bakarız çünkü en küçük en sonda da olabilir.
         {
             if(p[j] < p[smallest])
                 smallest = j;

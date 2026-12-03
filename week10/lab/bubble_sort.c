@@ -16,10 +16,10 @@ int main(void)
     for (i = 0; i < 10; i++) printf("%d ",arr[i]);
 
     int temp;
-    int k = 10;
-    while (k  > 1)
+    int k = 10; 
+    while (k  > 1) // n sayı için n-1 kere tekrarlarsın
     {
-        for (i = 0;i<k-1;i++)
+        for (i = 0;i<k-1;i++) 
         {
             if (arr[i] > arr[i+1])
             {

@@ -27,7 +27,7 @@ int main(void)
     int row,col;
     while(1)
     {
-        system("cls"); //macde çalışmaz
+        system("clear"); //macde çalışmaz
         draw(board);
         printf("Pixel (row,col): ");
         scanf("%d %d",&row,&col);
@@ -37,5 +37,4 @@ int main(void)
 
         board[row-1][col-1] = 1;
     }
-    return 0;
 }

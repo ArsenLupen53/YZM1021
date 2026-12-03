@@ -35,7 +35,7 @@ int main(void)
     for(int i = 0;i<n;i++)
     {
         scanf("%d", &votes[i]);
-        count[votes[i]-1]++;
+        count[votes[i]-1]++; // oyun 1 0. indekste mantığı
     }
     int q;
     printf("Query: ");

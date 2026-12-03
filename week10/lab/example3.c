@@ -33,7 +33,7 @@ int main(void)
     for(i = 0; i<n;i++)
     {
         scanf("%d",&a[i]);
-        original[i] = a[i];
+        original[i] = a[i]; // boşluk bırakmalı yazınca da bu kod çalışıyor
     }
     printf("Offset: ");
     scanf("%d",&offset);
