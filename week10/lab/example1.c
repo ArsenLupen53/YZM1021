@@ -15,7 +15,7 @@ int main(void)
     int stock[SIZE], i, needed, total=0;
     printf("Stocks: ");
     for(i=0;i<SIZE;i++)
-        scanf("%d",&stock[i]);
+        scanf("%d",&stock[i]); // enterla girince de oluyor boşlukla girince de
     for(i=0;i<SIZE;i++)
     {
         needed=0;
