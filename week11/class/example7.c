@@ -1,4 +1,4 @@
-// Pointer fucntion Pass by ref and value example
+// Pointer function Pass by ref and value example
 #include <stdio.h>
 
 void one(int *, int);
@@ -23,7 +23,7 @@ void one(int *a, int b) {
     // *x 6 y 5
     int temp;
     temp = b + 10; // 15
-    *a = 2*b; // a*=x=10
+    *a = 2*b; // *a=x=10
     b = temp+2; // 17
     printf("a(x) = %d,b(y) = %d\n",*a,b); // 10 17
 }
