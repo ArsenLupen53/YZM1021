@@ -44,7 +44,7 @@ int main()
     int i, index, len;
     for(i = 0;i < n; i++)
     {
-        printf("%s %d %c %c\n",days[i],length(days[i]), *days[i], *(days[i]) + 2);
+        printf("%s %d %c %c\n",days[i],length(days[i]), *days[i], *(days[i] + 2));
     }
     longest(days,n,&index,&len);
     printf("Max=%s Index= %d Len=%d\n",days[index],index,len);
