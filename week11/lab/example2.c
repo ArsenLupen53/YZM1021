@@ -20,7 +20,7 @@ void reverse(int* src, int* dst, int size)
 {
     int *ptr1;
     int *ptr2 = dst + size - 1; //içine adres tanımlıyoruz
-    for (ptr1 = src; ptr1 < src + SIZE; ptr1++)
+    for (ptr1 = src; ptr1 < src + size; ptr1++)
     {
         *ptr2 = *ptr1;
         ptr2--;
