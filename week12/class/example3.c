@@ -6,15 +6,15 @@ int main()
     int i, cnt = 0, wcnt = 0;
     char string[] = "Hello World C";
 
-    for(i = 0;i<string[i]!='\0';i++)
+    for(i = 0;string[i]!='\0';i++)
     {
         cnt++;
 
-        if (string[i]==' ')
+        if (string[i]==' ') // tek tırnak!!
             wcnt++;
     }
 
-    printf("%s includen %d characters and %d words",string,cnt,wcnt+1);
+    printf("%s includes %d characters and %d words",string,cnt,wcnt+1);
 
     return 0;
 }

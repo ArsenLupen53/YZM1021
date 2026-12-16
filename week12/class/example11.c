@@ -7,10 +7,10 @@ int main()
     char sentence[80];
     int i;
     // getchar()
-    puts("Enter a line of text: ");
-    while((c=getchar())!='\n')
+    puts("Enter a line of text: "); // sona otomatik \n koyar
+    while((c=getchar())!='\n') // değişik bir kullanış
     {
-        sentence[i++] = c; //i++ means: first do then increase
+        sentence[i++] = c; //i++ means: first do then increase. same with writing i++ bottom.
     }
     sentence[i] = '\0';
 

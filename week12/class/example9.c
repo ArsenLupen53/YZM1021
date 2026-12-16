@@ -16,7 +16,7 @@ int main()
         *p = toupper(*p);
         p++;
     }
-    printf("%s\n",str);
+    printf("%s\n",str); // fark ettiysen str yi basıyor
 
     p = str; // reset pointer
 
@@ -25,7 +25,7 @@ int main()
         *p = tolower(*p);
         p++;
     }
-    printf("%s\n",str);
+    printf("%s\n",str); // fark ettiysen str yi basıyor
 
     return 0;
 }

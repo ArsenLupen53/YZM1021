@@ -6,7 +6,7 @@ int main()
 {
     char A[20], B[20], C[40];
 
-    printf("Etner your name: ");
+    printf("Enter your name: ");
     scanf("%s",A);
     printf("Enter your surname: ");
     scanf("%s",B);

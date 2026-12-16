@@ -9,7 +9,7 @@ int main()
 
     printf("Enter a string: ");
     gets(str);
-    // Alican\0 lenstr-i-1:   -1 because we do not want to check null character. for line 16!
+    // Alican\0 lenstr-i-1:   
     lenstr = strlen(str);
     for (i=0;i<lenstr / 2;i++)
     {

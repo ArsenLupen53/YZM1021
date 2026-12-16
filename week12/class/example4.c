@@ -8,7 +8,7 @@ int main()
     int i;
 
     printf("Enter your name and surname: ");
-    gets(string);
+    gets(string); // scanf den farkı abc efg deki boşluğu almasıdır scanf ise boşluğu görünce durur.
 
     for(i=0;i<strlen(string);i++) //string[i] != '\0' da yapılabilir.
         printf("%c\n",string[i]);

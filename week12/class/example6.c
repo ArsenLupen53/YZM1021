@@ -1,7 +1,6 @@
 // Lowercase to uppercase Letters in strings
 
 #include <stdio.h>
-#include <string.h>
 
 int main()
 {
@@ -13,7 +12,7 @@ int main()
 
     for(i=0;string[i]!='\0';i++)
     {
-        if (string[i] >= 97 && string[i] <=122)
+        if (string[i] >= 97 && string[i] <=122) //lowercaseleri uppercase çevirme
             string2[i] = string[i] - 32;
         else
             string2[i] = string[i];
