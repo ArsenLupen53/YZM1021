@@ -1,0 +1,49 @@
+/* Exercise 10: Function Pointers on Strings   [***]
+Topics: function pointers (lab/example1.c), toupper, tolower
+
+Write these functions:
+- apply: calls fn for every character and stores the result in the string.
+- swap_case: uppercase becomes lowercase, lowercase becomes uppercase.
+- hide_digit: digits become '*', other characters stay the same.
+
+In main, read a line. Print the result of toupper, tolower, swap_case and
+hide_digit, in this order. Each one must start from the ORIGINAL text, so
+work on a copy. Call apply four times. Do not write four loops.
+
+Notice: toupper and tolower already have the type int (int), so you can pass
+them to apply directly.
+
+Example:
+Text: Room 101 Is Full
+ROOM 101 IS FULL
+room 101 is full
+rOOM 101 iS fULL
+Room *** Is Full
+*/
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void apply(char *text, int (*fn)(int))
+{
+    /* TODO */
+}
+
+int swap_case(int c)
+{
+    /* TODO */
+    return c;
+}
+
+int hide_digit(int c)
+{
+    /* TODO */
+    return c;
+}
+
+int main()
+{
+    /* TODO */
+
+    return 0;
+}

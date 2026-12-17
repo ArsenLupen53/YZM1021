@@ -20,7 +20,7 @@ int main()
     char line[80], result[64];
     int i, len, letters = 0, digits = 0, spaces = 0, punct = 0;
     printf("Text: ");
-    if (fgets(line,sizeof(line), stdin) == NULL) {
+    if (fgets(line,sizeof(line), stdin) == NULL) { //fgets entera basınca nulldan önce \n koyuyor scanf öyle yapmıyor. o yüzden abc girip entera basınca strlen 4 olur
         return 0;
     }
     len = (int)strlen(line); // emin olmak için (int)
@@ -41,7 +41,7 @@ int main()
             punct++;
         }
     }
-    sprintf(result, "L=%d D=%d S=%d P=%d", letters,digits,spaces,punct);
+    sprintf(result, "L=%d D=%d S=%d P=%d", letters,digits,spaces,punct); //sprintf içine yazıyor. çıktıyı bu satırda ekrana yazmıyor.
     puts(result);
 
     return 0;

@@ -1,6 +1,6 @@
 /* Question 5:
 Order, Compare and Join Words
-Alphabetical order and a matching prefix answer differen questions.
+Alphabetical order and a matching prefix answer different questions.
 */
 #include <stdio.h>
 #include <string.h>
