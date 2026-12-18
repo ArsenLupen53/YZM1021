@@ -22,6 +22,41 @@ Longest=Hello Len=5
 int main()
 {
     /* TODO */
+    char line[80], *start;
+    printf("Text: ");
+    if (fgets(line,sizeof(line),stdin) == NULL) return 0;
+    int best_len = 0, cur_len = 0,word_cnt = 0,i = 0;
+    if (isspace(line[i]) != 1)
+        word_cnt++;
+    for (i=1;line[i]!='\0';i++)
+    {
+        if (isspace(line[i]) != 1 && isspace(line[i-1]) == 1)
+            word_cnt+=1;
+    }
+
+    for (i=0;line[i]!='\0';i++)
+    {
+        if (isspace(line[i]) != 1)
+            cur_len++;
+        else
+            cur_len=0;
+        if (cur_len > best_len)
+        {
+            best_len=cur_len;
+            start = &line[i - cur_len + 1];
+        }
+    }
+
+    char longest[best_len+1];
+    for (i = 0; i < best_len;i++)
+    {
+        longest[i] = *start;
+        start++;
+    }
+    longest[best_len] = '\0';
+
+    printf("Words=%d\n",word_cnt);
+    printf("Longest =%s  Len=%d",longest,best_len);
 
     return 0;
 }

@@ -27,12 +27,39 @@ Not palindrome
 int is_palindrome(const char *text)
 {
     /* TODO */
-    return 0;
+    int left = 0;
+    int right = (int)strlen(text) - 1;
+
+    while (left<right)
+    {
+      if (isalnum(text[left]) != 1)
+      {
+        left++;
+        continue;
+      }
+      if (isalnum(text[right]) != 1)
+      {
+        right--;
+        continue;
+      }
+      if (text[right] != text[left])
+        return 0;
+      left++;
+      right--;
+    }
+    return 1;
 }
 
 int main()
 {
     /* TODO */
+    char text[80];
+    printf("Text: ");
+    if (fgets(text,sizeof(text),stdin) == NULL) return 0;
 
+    if (is_palindrome(text))
+      printf("Palindrome");
+    else
+      printf("Not Palindrome");
     return 0;
 }

@@ -20,24 +20,26 @@ Vowels: 2
 
 int main()
 {
-    char c;
+    int c;                      // 1) char değil int olmalı: getchar() EOF (-1) döndürebilir, char ile karşılaştırma güvenilir değil
     char line[20], reversed[20];
-    int i, len, vowels;
+    int i = 0, len, vowels = 0; // 2) i ve 3) vowels başlangıç değeri yoktu, içlerinde çöp değer vardı
+
 
     printf("Text: ");
-    while ((c = getchar()) != '\n')
-        line[i++] = c;
+    while (i < 19 && (c = getchar()) != '\n' && c != EOF) // 4) sınır kontrolü yoktu, 20+ harfte dizi taşıyordu
+        line[i++] = c;                                     // 5) EOF kontrolü yoktu, Enter gelmezse sonsuz döngü
+    line[i] = '\0'; 
 
     len = (int)strlen(line);
 
     for (i = 0; i < len; i++)
-        reversed[i] = line[len - i];
+        reversed[i] = line[len - i - 1]; // 7) len - i ilk turda '\0'ı alıyordu, son harf len - 1'de
     reversed[len] = '\0';
 
     for (i = 0; i < len; i++)
     {
         c = tolower((unsigned char)line[i]);
-        if (c == 'a' || 'e' || 'i' || 'o' || 'u')
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') // 8) 'e' tek başına hep true (0 değil), her harf sesli sayılıyordu
             vowels++;
     }
 

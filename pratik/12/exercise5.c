@@ -23,11 +23,45 @@ w=1
 Most frequent: l (3)
 */
 #include <stdio.h>
+#include <string.h>
 #include <ctype.h>
 
 int main()
 {
     /* TODO */
+    int counts[26] = {0};
+    char code[80];
+    printf("Text: ");
+    fgets(code,sizeof(code),stdin);
+    int len = strlen(code);
+    int i;
+    for (i=0;i<len;i++)
+    {
+        if (isalpha(code[i]))
+        {
+            code[i] = tolower(code[i]);
+            counts[code[i]-97]++;
+        }
+    }
+    int best = 0;
+    int best_index = 0;
+    
+
+    for (i=0;i<26;i++)
+    {
+        if (counts[i] > 0)
+        {
+            printf("%c=%d\n",i+97,counts[i]);
+        }
+        if (counts[i] > best)
+        {
+            best = counts[i];
+            best_index = i;
+        }
+    }
+
+
+    printf("Most frequent %c=%d\n",best_index+97,best);
 
     return 0;
 }

@@ -34,10 +34,10 @@ int main()
     printf("D: %s %d %s\n", s, (int)strlen(s), s + 5);
 
     strncpy(s, "Go", 2);
-    printf("E: %s\n", s);
+    printf("E: %s\n", s); //Goek 
 
-    strcpy(s, "Go");
-    printf("F: %s %c\n", s, s[3]);
+    strcpy(s, "Go"); //nullu koyuyor
+    printf("F: %s %c\n", s, s[3]); // Go k
 
     printf("G: %d %d\n", strcmp("abc", "abd") < 0, strncmp("abc", "abd", 2) == 0);
 
