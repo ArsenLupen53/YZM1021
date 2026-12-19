@@ -22,12 +22,33 @@ Decrypted: Hello, xyz!
 
 void caesar(char *text, int shift)
 {
-    /* TODO */
+    int i;
+    shift = (shift % 26 + 26) % 26;   // -3 -> 23, 29 -> 3
+
+    for (i = 0; text[i] != '\0'; i++)
+    {
+        if (islower(text[i]))
+            text[i] = 'a' + (text[i] - 'a' + shift) % 26;
+        else if (isupper(text[i]))
+            text[i] = 'A' + (text[i] - 'A' + shift) % 26;
+    }
 }
 
 int main()
 {
-    /* TODO */
+    char text[80];
+    int n;
 
+    printf("Text: ");
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';   // sondaki enter'ı sil
+
+    printf("Shift: ");
+    scanf("%d", &n);
+
+    caesar(text, n);
+    printf("Encrypted: %s\n", text);
+    caesar(text, -n);
+    printf("Decrypted: %s\n", text);
     return 0;
 }

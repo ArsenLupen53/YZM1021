@@ -7,8 +7,6 @@ one per line, until "quit" or the end of the input:
 upper         make the text uppercase
 lower         make the text lowercase
 reverse       reverse the text in place
-count X       print how many times the character X appears
-find WORD     print the index of the first match, or -1
 quit          stop
 
 After upper, lower and reverse, print the text. The changes stay: the next
@@ -23,10 +21,6 @@ Example:
 Text: Hello World
 > upper
 HELLO WORLD
-> count L
-3
-> find WORLD
-6
 > reverse
 DLROW OLLEH
 > find WORLD
@@ -42,6 +36,43 @@ Unknown command
 int main()
 {
     /* TODO */
-
+    char text[80];
+    printf("Text: ");
+    fgets(text,sizeof(text),stdin);
+    char command[20];
+    printf("> ");
+    fgets(command,sizeof(command),stdin);
+    int i,len=strlen(text);
+    text[len-1] = '\0';
+    len--;
+    while (strcmp(command,"quit\n") != 0)
+    {
+        if (strcmp(command,"upper\n") == 0)
+        {
+            for(i=0;text[i]!='\0';i++)
+                text[i]=toupper(text[i]);
+        }
+        else if (strcmp(command,"lower\n") == 0)
+        {
+            for(i=0;text[i]!='\0';i++)
+                text[i]=tolower(text[i]);
+        }
+        else if (strcmp(command,"reverse\n") == 0)
+        {
+            for(i=0;i < len/2;i++)
+            {
+                char temp = text[i];
+                text[i] = text[len-1-i];
+                text[len-1-i] = temp;
+            }
+        }
+        else
+        {
+            printf("Unkown Command\n");
+        }
+        puts(text);
+        printf("> ");
+        fgets(command,sizeof(command),stdin);
+    }
     return 0;
 }

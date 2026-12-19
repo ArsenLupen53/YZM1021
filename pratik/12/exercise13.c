@@ -28,15 +28,22 @@ Count=2
 #include <stdio.h>
 #include <string.h>
 
-int replace_all(const char *src, const char *old_word, const char *new_word, char *dst)
-{
-    /* TODO */
-    return 0;
-}
-
 int main()
 {
     /* TODO */
-
+    char line[80];
+    printf("Sentence: ");
+    gets(line);
+    char old[20], new[20];
+    printf("Old:");
+    gets(old);
+    printf("New:");
+    gets(new);
+    char *p = strstr(line,old);
+    while (p!=NULL) {
+      strncpy(p,new,strlen(new));
+      p = strstr(p,old);
+    }
+    puts(line);
     return 0;
 }

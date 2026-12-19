@@ -24,11 +24,49 @@ apple-banana-fig-pear Len=21
 void sort_words(char words[][20], int n)
 {
     /* TODO */
+    int i;
+    char temp[20];
+    int k=n;
+    while (k>1)
+    {
+        for (i=0;i<k-1;i++)
+        {
+            if (strcmp(words[i],words[i+1]) > 0)
+            {
+                strcpy(temp,words[i]);
+                strcpy(words[i],words[i+1]);
+                strcpy(words[i+1],temp);
+            }
+        }
+        k--;
+    }
 }
 
 int main()
 {
     /* TODO */
+    int n;
+    printf("N:");
+    scanf("%d",&n);
+    char words[n][20];
+    int i;
+    char word[20];
+    for (i=0;i<n;i++)
+    {
+        scanf("%s",words[i]);
+    }
+    sort_words(words,n);
+    char joined[100];
+    strcpy(joined,words[0]);
+    for (i=1;i<n;i++)
+    {
+        strcat(joined,"-");
+        strcat(joined,words[i]);
+    }
+    int len = strlen(joined);
+    joined[len-1] = '\0';
+    puts(joined);
+    printf("%d",len);
 
     return 0;
 }

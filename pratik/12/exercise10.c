@@ -27,23 +27,39 @@ Room *** Is Full
 void apply(char *text, int (*fn)(int))
 {
     /* TODO */
+    int i;
+    for (i = 0;text[i]!='\0';i++)
+        text[i] = fn(text[i]);
 }
 
 int swap_case(int c)
 {
     /* TODO */
+    if (c >= 'a' && c <= 'z')
+        c-=32;
+    else if (c >= 'A' && c <= 'Z')   
+        c+=32;
     return c;
 }
 
 int hide_digit(int c)
 {
     /* TODO */
+    if (c >= '0' && c <= '9')
+        c = '*';
     return c;
 }
 
 int main()
 {
     /* TODO */
-
+    char text[80];
+    printf("Text:");
+    fgets(text,sizeof(text),stdin);
+    puts(text);
+    apply(text,swap_case);
+    puts(text);
+    apply(text,hide_digit);
+    puts(text);
     return 0;
 }

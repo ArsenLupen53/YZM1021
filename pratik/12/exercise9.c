@@ -31,6 +31,21 @@ Invalid record
 int main()
 {
     /* TODO */
-
+    char text[40],name[20];
+    int midterm,final,average;
+    printf("Record: ");
+    if (fgets(text,sizeof(text),stdin) == NULL) {
+    printf("Invalid Record");
+    return 0;
+}
+    if (sscanf(text,"%s %d %d",name,&midterm,&final) != 3){
+     printf("Invalid Record");
+    return 0;
+    }
+    average = midterm *0.4 + final * 0.6;
+    if (average >= 50)
+        printf("%s Avg=%d PASS",name,average);
+    else
+        printf("%s Avg=%d FAIL",name,average);
     return 0;
 }

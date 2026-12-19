@@ -29,12 +29,53 @@ Impossible
 int repair(char *code)
 {
     /* TODO */
-    return -1;
+    int len = strlen(code);
+    int i,count=0;
+    for (i=0;i<len/2;i++)
+    {
+        if(code[i] != code[len -i -1] && code[i] != '?' && code[len -1 -i] != '?') return -1;
+        if (code[i] == '?' && code[len-i-1] != '?')
+        {
+            code[i] = code[len-i-1];
+            count++;
+        }
+        else if (code[i] != '?' && code[len-i-1] == '?')
+        {
+            code[len-i-1] = code[i];
+            count++;
+        }
+        else if(code[i] == '?' && code[len-i-1] == '?')
+        {
+            code[i] = 'a';
+            code[len-i-1] = 'a';
+            count+=2;
+        }
+    }
+
+    if (len%2==1 && code[len/2] == '?')
+    {
+        code[len/2] = 'a';
+        count++;
+    }
+
+
+    return count;
 }
 
 int main()
 {
     /* TODO */
+    char text[80];
+    printf("Text: ");
+    scanf("%79s",text);
+    int changes = repair(text);
+    if (changes == -1)
+        printf("Impossible");
+    else
+    {
+        printf("%s\n",text);
+        printf("Replaced=%d",changes);
+    }
 
     return 0;
 }
